@@ -458,8 +458,8 @@
       <b class="reu-curso">${esc(c.curso)}</b>
       ${c.estado === 'sin' ? '<span class="reu-sala aviso">🚫 Sin reunión</span>'
         : c.estado === 'cambio' ? `<span class="reu-sala aviso">📅 Cambiada${c.cambio ? ': ' + esc(c.cambio) : ' a otro día'}</span>`
-        : `<span class="reu-sala">${esc(UI.nombreSala(c.sala) || 'Sala por confirmar')}</span>
-          ${c.piso ? `<span class="reu-piso">${esc(({ 1: 'Primer piso', 2: 'Segundo piso', 3: 'Tercer piso' })[c.piso] || c.piso + '° piso')}</span>` : ''}`}
+        : `<span class="reu-donde"><span class="reu-sala">${esc(UI.nombreSala(c.sala) || 'Sala por confirmar')}</span>
+          ${c.piso ? `<span class="reu-piso">${esc(({ 1: 'Primer piso', 2: 'Segundo piso', 3: 'Tercer piso' })[c.piso] || c.piso + '° piso')}</span>` : ''}</span>`}
     </div>`;
     box.innerHTML = `
       <div class="reu-head">

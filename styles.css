@@ -726,9 +726,16 @@ body.video-activo .sem-card.importante::after { display: none; }
 /* "Cambiada…": en su propia línea, bajo el curso, para leerse completo */
 .reu-fila.est-cambio .reu-sala.aviso { flex-basis: 100%; }
 .reu-piso { flex: none; font-size: 1.9vh; font-weight: 800; padding: 0.4vh 0.8vw; border-radius: 99px; background: #e8eefc; color: #1d4ed8; }
-.reu-sala:not(.aviso) { flex: 0 1 auto; }
-.reu-fila:has(.reu-piso) { gap: 0.6vw; }
-.reu-sala:not(.aviso) + .reu-piso { margin-left: auto; white-space: nowrap; font-size: 1.75vh; padding: 0.4vh 0.6vw; }
+/* sala y, debajo, la etiqueta del piso */
+.reu-donde { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.4vh; }
+.reu-donde .reu-sala { flex: none; }
+/* un solo edificio (ej. TV del Edificio Matriz): letras más grandes para ocupar la pantalla */
+.reu-cols.una .reu-col h3 { font-size: 3.2vh; }
+.reu-cols.una .reu-lista { gap: 1.2vh 1vw; }
+.reu-cols.una .reu-fila { flex-wrap: nowrap; gap: 1.2vw; padding: 1vh 1.2vw; border-radius: 1.6vh; }
+.reu-cols.una .reu-curso { min-width: 0; font-size: 2.9vh; padding: 0.8vh 0.9vw; border-radius: 1.2vh; }
+.reu-cols.una .reu-sala { font-size: 3.9vh; line-height: 1.1; }
+.reu-cols.una .reu-piso { font-size: 2.1vh; padding: 0.3vh 0.8vw; white-space: nowrap; }
 .reu-menor .reu-piso { background: #fff1d6; color: #b45309; }
 .reu-prebasica h3 { color: #ff9ecf; }
 /* horario de cada edificio, destacado junto a su nombre */
