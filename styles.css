@@ -726,6 +726,9 @@ body.video-activo .sem-card.importante::after { display: none; }
 /* "Cambiada…": en su propia línea, bajo el curso, para leerse completo */
 .reu-fila.est-cambio .reu-sala.aviso { flex-basis: 100%; }
 .reu-piso { flex: none; font-size: 1.9vh; font-weight: 800; padding: 0.4vh 0.8vw; border-radius: 99px; background: #e8eefc; color: #1d4ed8; }
+.reu-sala:not(.aviso) { flex: 0 1 auto; }
+.reu-fila:has(.reu-piso) { gap: 0.6vw; }
+.reu-sala:not(.aviso) + .reu-piso { margin-left: auto; white-space: nowrap; font-size: 1.75vh; padding: 0.4vh 0.6vw; }
 .reu-menor .reu-piso { background: #fff1d6; color: #b45309; }
 .reu-prebasica h3 { color: #ff9ecf; }
 /* horario de cada edificio, destacado junto a su nombre */

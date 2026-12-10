@@ -1059,12 +1059,22 @@
       .filter(r => r.grupos.length);
   }
   // La reunión que se muestra ahora (la primera activa dentro de su horario), con el piso de cada sala
+  // Lámina fija: Reunión de apoderados de diciembre (solo el 10 de diciembre de 2026), Edificio Matriz.
+  // Se muestra con el mismo tablero de salas; si en Admin hay otra reunión vigente, esa tiene prioridad.
+  const REUNION_FIJA = {
+    id: 'fija-2026-12-10', nombre: 'Reunión de diciembre', activo: 'si', fecha: '2026-12-10',
+    titulo: 'Diciembre · 5° a 8° Básico',
+    cursos: [['5° Básico A', 6], ['5° Básico B', 4], ['6° Básico A', 3], ['6° Básico B', 7],
+      ['7° Básico A', 8], ['7° Básico B', 9], ['8° Básico A', 5], ['8° Básico B', 10]]
+      .map(([curso, sala]) => ({ curso, edificio: 'matriz', sala: String(sala), estado: '', piso: sala <= 5 ? 1 : 2 })),
+  };
   function reunion(aj) {
     const salas = leerJSON(aj.salas, []);
-    const r = reuniones(aj).find(x => estaVigente(x, Date.now())) || {};
+    const r = reuniones(aj).find(x => estaVigente(x, Date.now()))
+      || (estaVigente(REUNION_FIJA, Date.now()) ? REUNION_FIJA : {});
     const cursos = (r.cursos || []).filter(c => c && c.curso).map(c => {
       const s = salas.find(x => x.edificio === c.edificio && String(x.sala) === String(c.sala));
-      return Object.assign({}, c, { piso: s ? s.piso : '' });
+      return Object.assign({}, c, { piso: c.piso || (s ? s.piso : '') });
     });
     return Object.assign({}, r, { salas, cursos, vigente: !!r.activo });
   }
