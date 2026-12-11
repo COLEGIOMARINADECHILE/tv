@@ -525,6 +525,7 @@
   // Publicaciones del carrusel de Familias agregadas directamente en el código (diciembre 2026).
   // Reemplazan a las fotos y videos publicados antes; lo que se publique en el panel Admin
   // DESPUÉS del 11 de diciembre de 2026 se suma a estas.
+  const SEG_LAMINA = 12; // segundos de cada lámina fija en el carrusel principal (no aplica a los videos)
   const RN = 'assets/noticias/';
   const PUBLICACIONES_FIJAS = [
     { titulo: '📖 Lanzamiento del libro “Accionar poético”', url: RN + 'accionar-poetico.webp',
@@ -553,13 +554,14 @@
     renderMensaje(aj.mensajeTexto);
     renderContacto(aj);
     // Actividades del colegio + Educación en el mismo carrusel (el rótulo indica la categoría)
-    // sin las láminas de Visión y Misión (las demás institucionales siguen: sellos y equipo)
-    const fotos = UI.carrusel(data, 'familias').filter(f => f.destacado !== 'inst');
+    // sin las láminas de Visión y Misión ni de Alumnos/as destacados/as (siguen sellos y equipo)
+    const fotos = UI.carrusel(data, 'familias').filter(f => f.destacado !== 'inst' && f.destacado !== 'alumnos');
     principal = () => {
       // Modo reunión de apoderados: ocupa el lugar del carrusel mientras esté activo
       if (renderReunion(aj, fotos)) return;
+      // cada lámina fija (fotos, noticias, sellos…) dura exactamente 12 s; los videos se ven completos
       UI.gallery(gal, fotos,
-        { seg: aj.segFotosFamilias, maxVideo: CFG.DURACION_VIDEO_MAX_SEG, sonido: CFG.VIDEO_CON_SONIDO_FAMILIAS && !VISTA,
+        { seg: SEG_LAMINA, segFijo: true, maxVideo: CFG.DURACION_VIDEO_MAX_SEG, sonido: CFG.VIDEO_CON_SONIDO_FAMILIAS && !VISTA,
           perfil: 'familias', onCambio: onCambioVideo },
         'Actividades del colegio');
     };

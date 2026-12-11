@@ -568,7 +568,7 @@
             else { ph._falla = Date.now(); if (phs[i] === ph && phs.length > 1) siguiente(); }
           }, 8000);
         }
-        if (phs.length > 1) el._timer = setTimeout(siguiente, opts.seg * 1500);
+        if (phs.length > 1) el._timer = setTimeout(siguiente, opts.seg * (opts.segFijo ? 1000 : 1500)); // segFijo: todas duran opts.seg
       } else if (ph.dataset.mp4) {
         // video MP4: se ve completo y pasa al siguiente al terminar
         const v = ph.querySelector('video');
@@ -607,10 +607,10 @@
         if (phs.length > 1) el._timer = setTimeout(siguiente, opts.maxVideo * 1000); // tope de seguridad
       } else if (ph.classList.contains('insta') && phs.length > 1) {
         // un poco más que una foto, para alcanzar a leer la reseña
-        el._timer = setTimeout(siguiente, opts.seg * 1500);
+        el._timer = setTimeout(siguiente, opts.seg * (opts.segFijo ? 1000 : 1500)); // segFijo: todas duran opts.seg
       } else if (phs.length > 1) {
         // las de texto (misión, visión, sellos, equipo, destacados) se quedan más, para alcanzar a leerlas
-        el._timer = setTimeout(siguiente, Math.max(opts.seg, +ph.dataset.seg || 0) * 1000);
+        el._timer = setTimeout(siguiente, (opts.segFijo ? opts.seg : Math.max(opts.seg, +ph.dataset.seg || 0)) * 1000);
       }
       if (!ph.dataset.mp4) avisar(!!ph.dataset.yt && conAudio); // el MP4 avisa al comenzar a sonar
     };
