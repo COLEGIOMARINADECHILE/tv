@@ -522,9 +522,31 @@
     { titulo: 'Expo Marina · 4° básicos', fecha: '2026-12-11', hora: '11:45', icono: '🎭', importante: 'si' },
   ].map((f, i) => Object.assign({ id: 'fija' + i, espacio: '' }, f));
 
+  // Publicaciones del carrusel de Familias agregadas directamente en el código (diciembre 2026).
+  // Reemplazan a las fotos y videos publicados antes; lo que se publique en el panel Admin
+  // DESPUÉS del 11 de diciembre de 2026 se suma a estas.
+  const RN = 'assets/noticias/';
+  const PUBLICACIONES_FIJAS = [
+    { titulo: '📖 Lanzamiento del libro “Accionar poético”', url: RN + 'accionar-poetico.webp',
+      texto: 'Los cursos 5° A y 7° B presentaron su propio libro, una antología con los poemas que escribieron.' },
+    { titulo: '⚓ La Armada de Chile visitó nuestro colegio', url: RN + 'armada-de-chile.mp4', formato: 'video',
+      texto: 'La Armada hizo una jornada educativa con nuestros estudiantes.' },
+    { titulo: '💜 Estudiantes en Women Open Innovation Biobío 2026', url: RN + 'women-open-innovation.jpg',
+      texto: 'Un grupo de estudiantes fue al Teatro Biobío con nuestra orientadora, la Srta. Jazmín Alegría, para participar en este encuentro de mujeres que lideran la innovación, la ciencia y la tecnología en la región. Fue una jornada para inspirarse y soñar en grande.' },
+    { titulo: '📣 Marines: rutina “excelente” en la Liga de Animación', url: RN + 'marines-cheerleading.jpg',
+      texto: 'Nuestro equipo de cheerleading compitió en el campeonato escolar en Tomé.' },
+    { titulo: '🎶 Muestra de Talleres Socioemocionales en el Parque Ecuador', url: RN + 'talleres-parque-ecuador.jpg',
+      texto: 'Participamos en el Encuentro Territorial del SLEP Andalién Sur.' },
+    { titulo: '🏛️ Patrimonio y videomapping en el Cementerio General', url: RN + 'patrimonio-videomapping.mp4', formato: 'video',
+      texto: 'Estudiantes y vecinos participaron en una jornada patrimonial con proyecciones de videomapping.' },
+  ].map((f, i) => Object.assign({ id: 'pub' + i, publico: 'familias', fecha: '2026-12-11', espacio: '', categoria: 'actividades',
+    // foto con su título y texto al lado (mismo diseño de las publicaciones de Instagram)
+    origen: f.formato ? '' : 'instagram', rotulo: '🏫 Noticias del colegio' }, f, { texto: f.titulo + '\n\n' + f.texto }));
+
   UI.autoData(todo => {
     // solo lo publicado para todos o para el edificio de este TV
     todo = Object.assign({}, todo, { fechas: (todo.fechas || []).concat(FECHAS_FIJAS) });
+    todo.fotos = PUBLICACIONES_FIJAS.concat((todo.fotos || []).filter(f => String(f.fecha || '') > '2026-12-11'));
     const data = Object.assign({}, todo);
     ['fotos', 'fechas', 'actividades', 'avisos', 'noticias', 'destacados'].forEach(k => (data[k] = UI.paraEspacio(todo[k], ESPACIO)));
     const aj = UI.ajustes(data);

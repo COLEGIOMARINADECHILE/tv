@@ -443,7 +443,7 @@
               data-file="${esc(f.fileId || '')}" data-audio="${audio ? 1 : ''}" data-veces="${esc(f.vecesAudio || '')}">
             <div class="ig-foto"><video ${f.fileId ? '' : `src="${esc(f.url)}"`} muted playsinline preload="none"
               poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video></div>
-            ${texto ? `<div class="ig-resena"><span class="ig-logo">🎬 Reel</span><p class="ig-texto ${tam}">${esc(texto)}</p></div>` : ''}
+            ${texto ? `<div class="ig-resena"><span class="ig-logo">${esc(f.rotulo || '🎬 Reel')}</span><p class="ig-texto ${tam}">${esc(texto)}</p></div>` : ''}
           </div>`;
         }
         // Instagram (publicación elegida o historia): foto destacada y la reseña al lado
@@ -454,7 +454,7 @@
             <div class="ig-fondo" style="background-image:url('${esc(f.url)}')"></div>
             <div class="ig-foto"><img src="${esc(f.url)}" alt="${esc(f.titulo)}"></div>
             <div class="ig-resena">
-              <span class="ig-logo">📸 ${f.historia ? 'Historia de Instagram' : 'Instagram'}</span>
+              <span class="ig-logo">${f.rotulo ? esc(f.rotulo) : '📸 ' + (f.historia ? 'Historia de Instagram' : 'Instagram')}</span>
               ${f.historia ? `<b class="ig-hace">${esc(haceCuanto(f.fecha))}</b>`
                 : `<p class="ig-texto ${tam}">${esc(texto || f.titulo)}</p>`}
             </div></div>`;
