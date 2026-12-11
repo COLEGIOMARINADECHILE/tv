@@ -158,7 +158,26 @@
     contactoFirma = firma;
     const el = document.getElementById('contacto');
     clearInterval(telTimer);
-    el.hidden = !tels.length && !redes.length;
+    // QR solo del sitio web e Instagram, en la columna derecha (bajo la insignia)
+    const qrs = redes.filter(r => r.clase === 'r-web' || r.clase === 'r-ig');
+    const lado = document.getElementById('side-qrs');
+    lado.hidden = !qrs.length;
+    lado.innerHTML = qrs.length ? `<div class="ct-scan"><span>📱</span> <b>Escanea</b> con tu celular</div>
+      <div class="ct-qr-fila">${qrs.map((r, i) => `<div class="ct-qr ${r.clase}">
+        <div class="qr-caja"><div class="qr" id="qr-${i}"></div></div>
+        <span>${r.ico} ${esc(r.nombre)}</span><small>${esc(r.texto)}</small></div>`).join('')}</div>` : '';
+    qrs.forEach((r, i) => {
+      const caja = document.getElementById('qr-' + i);
+      const px = Math.round(window.innerHeight * 0.12);
+      if (window.QRCode) {
+        new QRCode(caja, { text: r.url, width: px, height: px, colorDark: '#06153a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+      } else {
+        caja.textContent = r.texto; // sin internet para cargar el generador
+      }
+    });
+
+    // franja delgada de "Contáctanos": solo teléfonos
+    el.hidden = !tels.length;
     if (el.hidden) return;
 
     // de a 4 teléfonos; si hay más, rotan
@@ -170,28 +189,10 @@
         <div><small>${esc(t.nombre)}</small><b>${esc(t.numero)}</b></div></div>`;
     }).join('');
 
-    el.innerHTML = `
-      ${tels.length ? `<div class="ct-tels">
+    el.innerHTML = `<div class="ct-tels">
         <div class="ct-titulo">📞 Contáctanos</div>
         <div class="ct-lista" id="ct-lista">${grupo(0)}</div>
-      </div>` : ''}
-      ${redes.length ? `<div class="ct-qrs">
-        <div class="ct-scan"><span>📱</span> <b>Escanea</b> con la cámara de tu celular para acceder directo</div>
-        <div class="ct-qr-fila">${redes.map((r, i) => `<div class="ct-qr ${r.clase}">
-          <div class="qr-caja"><div class="qr" id="qr-${i}"></div></div>
-          <span>${r.ico} ${esc(r.nombre)}</span><small>${esc(r.texto)}</small></div>`).join('')}</div>
-      </div>` : ''}`;
-
-    // códigos QR
-    redes.forEach((r, i) => {
-      const caja = document.getElementById('qr-' + i);
-      const px = Math.round(window.innerHeight * 0.12);
-      if (window.QRCode) {
-        new QRCode(caja, { text: r.url, width: px, height: px, colorDark: '#06153a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
-      } else {
-        caja.textContent = r.texto; // sin internet para cargar el generador
-      }
-    });
+      </div>`;
 
     if (tels.length > POR_GRUPO) {
       let n = 0;

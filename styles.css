@@ -660,7 +660,7 @@ body.video-activo .sem-card.importante::after { display: none; }
 .empty-msg { color: var(--muted); font-size: 2vh; text-align: center; margin: auto; }
 
 /* ---------- Perfil familias: pantalla completa ---------- */
-.family { display: grid; grid-template-columns: 1.65fr 1fr; gap: 1.4vw; min-height: 0; }
+.family { display: grid; grid-template-columns: 3fr 1fr; gap: 1.4vw; min-height: 0; } /* zona principal ~75 % del ancho */
 .family .gallery { height: 100%; }
 .family .gallery .caption { font-size: 4vh; padding: 10vh 2.4vw 3.4vh; }
 .family .gallery .caption small { font-size: 2vh; }
@@ -1313,3 +1313,48 @@ body.video-activo .cumple-confeti i { animation: none !important; display: none;
   text-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.4);
 }.gal-chica .ph.inst, .gal-chica .ph.inst-sellos { padding: 2% 3%; }
 .gal-chica .inst-cuerpo, .gal-chica .sellos-cuerpo { font-size: 1.5vh; }
+
+/* ---------- Familias: franja "Contáctanos" delgada (solo teléfonos, en una fila) ---------- */
+.contacto { padding: 0.8vh 1vw; gap: 0.8vw; }
+.ct-tels { flex-direction: row; align-items: center; gap: 0.8vw; width: 100%; }
+.ct-titulo { align-self: center; flex: none; }
+.ct-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6vw; flex: 1; }
+.ct-tel { padding: 0.5vh 0.6vw; gap: 0.5vw; }
+.ct-ico { width: 3.6vh; height: 3.6vh; font-size: 1.9vh; }
+.ct-tel small { font-size: 1.15vh; }
+.ct-tel b { font-size: 2vh; }
+
+/* ---------- Familias: QR del sitio web e Instagram bajo la insignia ---------- */
+.side-qrs { display: flex; flex-direction: column; align-items: center; gap: 0.8vh; }
+.side-qrs[hidden] { display: none; }
+.side-qrs .ct-qr-fila { justify-content: center; gap: 1.4vw; }
+.side-qrs .ct-scan { font-size: 1.4vh; }
+
+/* ---------- Familias: columna derecha más angosta (todo más compacto) ---------- */
+.family-side { gap: 1.2vh; }
+/* aviso de HOY: el estado arriba y la actividad debajo, a todo el ancho */
+.family-side .aviso-hoy { grid-template-columns: 1fr auto; row-gap: 0.8vh; padding: 1vh 0.9vw; }
+.family-side .aviso-hoy .ah-estado { justify-self: start; font-size: 1.8vh; }
+.family-side .aviso-hoy .ah-cuerpo { grid-column: 1 / -1; grid-row: 2; }
+.family-side .aviso-hoy .ah-mas { grid-row: 1; grid-column: 2; }
+/* fechas importantes: siempre con espacio (tienen prioridad sobre la insignia) */
+.family-side .dates { flex: 1 1 0 !important; min-height: 0; padding: 1.4vh 0.9vw; gap: 1vh; }
+.family-side .dates .card-title { font-size: 2.2vh; white-space: nowrap; }
+.family-side .date-item { grid-template-columns: 7vh 1fr; gap: 0.7vw; padding: 1vh 0.7vw; }
+.family-side .date-item > :nth-child(3) { display: none; } /* ícono de la derecha: no cabe */
+.family-side .date-item h3 { font-size: 2.1vh; }
+.family-side .date-item p { font-size: 1.6vh; }
+/* mensaje destacado más bajo */
+.family-side .tip { padding: 1.4vh 1vw; }
+.family-side .tip .tip-msg { font-size: 2vh !important; }
+.family-side .tip-logo { height: 6.5vh; }
+/* insignia pequeña sobre los QR */
+/* la insignia ya no ocupa lo que sobra: tamaño fijo, y debajo los QR */
+.family-side .side-logo { flex: none !important; height: 9vh; }
+.family-side .side-logo img { left: 0; top: 0; width: 100%; height: 100%; }
+.side-qrs .qr img, .side-qrs .qr canvas { width: 8.5vh !important; height: 8.5vh !important; }
+.side-qrs { gap: 0.5vh; }
+.side-qrs .ct-qr { gap: 0.2vh; }
+.side-qrs .ct-qr span { font-size: 1.4vh; }
+.side-qrs .ct-qr small { font-size: 1.1vh; }
+.side-qrs .qr-caja { padding: 0.6vh; }
