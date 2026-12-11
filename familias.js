@@ -554,8 +554,8 @@
     renderMensaje(aj.mensajeTexto);
     renderContacto(aj);
     // Actividades del colegio + Educación en el mismo carrusel (el rótulo indica la categoría)
-    // sin las láminas de Visión y Misión ni de Alumnos/as destacados/as (siguen sellos y equipo)
-    const fotos = UI.carrusel(data, 'familias').filter(f => f.destacado !== 'inst' && f.destacado !== 'alumnos');
+    // sin las láminas de Visión y Misión, Sellos educativos ni Alumnos/as destacados/as (sigue el equipo de gestión)
+    const fotos = UI.carrusel(data, 'familias').filter(f => !['inst', 'sellos', 'alumnos'].includes(f.destacado));
     principal = () => {
       // Modo reunión de apoderados: ocupa el lugar del carrusel mientras esté activo
       if (renderReunion(aj, fotos)) return;
