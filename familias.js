@@ -507,8 +507,23 @@
     return true;
   }
 
+  // Fechas agregadas directamente en el código (semana del 7 al 11 de diciembre de 2026).
+  // Se suman a las del panel Admin y desaparecen solas cuando ya pasaron.
+  const FECHAS_FIJAS = [
+    { titulo: 'Interferiado', fecha: '2026-12-07', icono: '🚫', descripcion: 'No hay clases' },
+    { titulo: 'Feriado legal', fecha: '2026-12-08', icono: '🇨🇱', descripcion: 'No hay clases' },
+    { titulo: 'Inicio matrículas estudiantes nuevos', fecha: '2026-12-09', icono: '📝', importante: 'si' },
+    { titulo: 'Reunión de apoderados · Enseñanza Media', fecha: '2026-12-09', hora: '19:00', icono: '👨‍👩‍👧' },
+    { titulo: 'Reunión de apoderados · Educación Parvularia y Ciclo Menor', fecha: '2026-12-10', hora: '18:00', icono: '👨‍👩‍👧' },
+    { titulo: 'Reunión de apoderados · 2° Ciclo', fecha: '2026-12-10', hora: '19:00', icono: '👨‍👩‍👧' },
+    { titulo: 'Expo Marina · 2° básicos', fecha: '2026-12-11', hora: '09:00', icono: '🎭', importante: 'si' },
+    { titulo: 'Expo Marina · 3° básicos', fecha: '2026-12-11', hora: '10:30', icono: '🎭', importante: 'si' },
+    { titulo: 'Expo Marina · 4° básicos', fecha: '2026-12-11', hora: '11:45', icono: '🎭', importante: 'si' },
+  ].map((f, i) => Object.assign({ id: 'fija' + i, espacio: '' }, f));
+
   UI.autoData(todo => {
     // solo lo publicado para todos o para el edificio de este TV
+    todo = Object.assign({}, todo, { fechas: (todo.fechas || []).concat(FECHAS_FIJAS) });
     const data = Object.assign({}, todo);
     ['fotos', 'fechas', 'actividades', 'avisos', 'noticias', 'destacados'].forEach(k => (data[k] = UI.paraEspacio(todo[k], ESPACIO)));
     const aj = UI.ajustes(data);
