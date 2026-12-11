@@ -162,10 +162,10 @@
     const qrs = redes.filter(r => r.clase === 'r-web' || r.clase === 'r-ig');
     const lado = document.getElementById('side-qrs');
     lado.hidden = !qrs.length;
-    lado.innerHTML = qrs.length ? `<div class="ct-scan"><span>📱</span> <b>Escanea</b> con tu celular</div>
-      <div class="ct-qr-fila">${qrs.map((r, i) => `<div class="ct-qr ${r.clase}">
+    // solo el código y su dirección (el sitio y el @ de Instagram ya dicen qué son)
+    lado.innerHTML = qrs.length ? `<div class="ct-qr-fila">${qrs.map((r, i) => `<div class="ct-qr ${r.clase}">
         <div class="qr-caja"><div class="qr" id="qr-${i}"></div></div>
-        <span>${r.ico} ${esc(r.nombre)}</span><small>${esc(r.texto)}</small></div>`).join('')}</div>` : '';
+        <small>${esc(r.texto)}</small></div>`).join('')}</div>` : '';
     qrs.forEach((r, i) => {
       const caja = document.getElementById('qr-' + i);
       const px = Math.round(window.innerHeight * 0.12);
@@ -553,7 +553,8 @@
     renderMensaje(aj.mensajeTexto);
     renderContacto(aj);
     // Actividades del colegio + Educación en el mismo carrusel (el rótulo indica la categoría)
-    const fotos = UI.carrusel(data, 'familias');
+    // sin las láminas de Visión y Misión (las demás institucionales siguen: sellos y equipo)
+    const fotos = UI.carrusel(data, 'familias').filter(f => f.destacado !== 'inst');
     principal = () => {
       // Modo reunión de apoderados: ocupa el lugar del carrusel mientras esté activo
       if (renderReunion(aj, fotos)) return;

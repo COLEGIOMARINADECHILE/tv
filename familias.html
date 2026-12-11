@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261211b">
+  <link rel="stylesheet" href="styles.css?v=20261211c">
 </head>
 <body>
   <div class="tv">
@@ -24,7 +24,11 @@
         <!-- Modo reunión de apoderados: sala de cada curso (reemplaza al carrusel mientras está activo) -->
         <section class="reunion card" id="reunion" hidden></section>
         <!-- Contáctanos: teléfonos + QR de sitio web, Instagram y YouTube (Admin → Ajustes) -->
-        <section class="contacto card" id="contacto" hidden></section>
+        <!-- Contáctanos (teléfonos) y, al costado, el mensaje para las familias -->
+        <div class="fila-contacto">
+          <section class="contacto card" id="contacto" hidden></section>
+          <section class="card tip" id="tip"></section>
+        </div>
       </div>
       <aside class="family-side">
         <div class="aviso-hoy" id="aviso-hoy" hidden></div>
@@ -36,7 +40,6 @@
           <div class="card-title"><span class="dot"></span>Fechas importantes</div>
           <div class="date-list" id="fechas"></div>
         </section>
-        <section class="card tip" id="tip"></section>
         <!-- ocupa el espacio que sobra cuando hay pocos textos -->
         <div class="side-logo"><img src="insignia.png" alt="Escudo Colegio Marina de Chile"></div>
         <!-- QR del sitio web e Instagram, bajo la insignia -->
@@ -49,10 +52,10 @@
 
   <!-- generador de códigos QR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="hora.js?v=20261211b"></script>
-  <script src="config.js?v=20261211b"></script>
-  <script src="api.js?v=20261211b"></script>
-  <script src="common.js?v=20261211b"></script>
-  <script src="familias.js?v=20261211b"></script>
+  <script src="hora.js?v=20261211c"></script>
+  <script src="config.js?v=20261211c"></script>
+  <script src="api.js?v=20261211c"></script>
+  <script src="common.js?v=20261211c"></script>
+  <script src="familias.js?v=20261211c"></script>
 </body>
 </html>

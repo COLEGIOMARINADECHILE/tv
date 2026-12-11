@@ -146,7 +146,9 @@
 
   // velocidad: 'lenta' | 'normal' | 'rapida' (Admin → Ajustes)
   function renderTicker(el, avisos, velocidad) {
-    const textos = avisos.length ? avisos.map(a => a.texto) : ['Bienvenidos al ' + CFG.NOMBRE];
+    // correo de contacto vigente: los avisos antiguos que indicaban otro correo muestran el oficial
+    const correo = t => String(t).replace(/\b(?:admision|matriculas?)2027@andaliensur\.cl\b/gi, 'marinadechile@andaliensur.cl');
+    const textos = avisos.length ? avisos.map(a => correo(a.texto)) : ['Bienvenidos al ' + CFG.NOMBRE];
     const html = textos.map(t => `<span>${esc(t)}</span>`).join('');
     el.innerHTML = `<div class="label">Avisos</div><div style="flex:1;overflow:hidden"><div class="track">${html}</div></div>`;
     const track = el.querySelector('.track');
